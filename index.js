@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const marked = require('marked');
+const { generateHTML } = require('./template');
 
 function parseMarkdown(filePath) {
   const content = fs.readFileSync(filePath, 'utf-8');
@@ -10,8 +11,10 @@ function parseMarkdown(filePath) {
 
 function convertFile(inputPath, outputPath) {
   try {
-    const html = parseMarkdown(inputPath);
-    fs.writeFileSync(outputPath, html);
+    const content = parseMarkdown(inputPath);
+    const title = path.basename(inputPath, '.md');
+    const fullHTML = generateHTML(content, title);
+    fs.writeFileSync(outputPath, fullHTML);
     console.log(`Converted: ${inputPath} -> ${outputPath}`);
   } catch (err) {
     console.error(`Error converting ${inputPath}:`, err.message);
