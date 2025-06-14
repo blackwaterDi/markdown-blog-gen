@@ -1,7 +1,9 @@
 node_modules/
 .claude
 dist/
+output/
 .env
 CLAUDE.md
 *.log
 .DS_Store
+blog.config.json
